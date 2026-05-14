@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+datasets
+torch
+transformers
+scikit-learn
+numpy

@@ -1,0 +1,128 @@
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+.app {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #fff4df 0, #fffaf0 35%, #faf9ef 100%);
+  color: #16130f;
+  transition: .2s ease;
+}
+.app.dark {
+  background: radial-gradient(circle at top left, #1b2538 0, #0b1020 45%, #070b16 100%);
+  color: #f8fafc;
+}
+.topbar {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.logo {
+  width: 34px; height: 34px; border-radius: 12px;
+  background: linear-gradient(135deg, #ff7a1a, #ffb052);
+  display: grid; place-items: center; color: white; font-weight: 800;
+}
+nav { display: flex; gap: 8px; background: rgba(255,255,255,.5); padding: 8px; border-radius: 14px; flex: 1; max-width: 520px; }
+.dark nav { background: rgba(255,255,255,.06); }
+nav a { padding: 10px 16px; border-radius: 10px; font-size: 14px; cursor: pointer; opacity: .8; }
+nav a:first-child { background: rgba(0,0,0,.08); opacity: 1; }
+.dark nav a:first-child { background: rgba(255,255,255,.1); }
+.icon-btn, .export {
+  border: 0; border-radius: 14px; padding: 12px 16px; cursor: pointer;
+  background: rgba(255,255,255,.75); box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+.dark .icon-btn, .dark .export { background: rgba(255,255,255,.08); color: white; }
+main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 60px; }
+.hero { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 28px; }
+.hero h1 { font-size: 52px; letter-spacing: -2px; margin: 0; }
+.hero p { margin: 10px 0 0; opacity: .65; }
+.export { display: flex; gap: 8px; align-items: center; background: #17120e; color: white; }
+.grid.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card {
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(80, 50, 20, .08);
+  backdrop-filter: blur(18px);
+}
+.dark .card {
+  background: rgba(15, 23, 42, .72);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 24px 60px rgba(0,0,0,.28);
+}
+.metric p { margin: 12px 0 0; opacity: .65; }
+.metric h2 { font-size: 32px; margin: 10px 0 4px; }
+.metric span { opacity: .6; font-size: 13px; }
+.dashboard { display: grid; grid-template-columns: 340px 1fr 1fr; gap: 18px; margin-top: 18px; }
+.controls { grid-row: span 2; }
+.wide { grid-column: span 2; }
+h3 { margin-top: 0; font-size: 20px; }
+label { display: block; margin: 16px 0 7px; font-weight: 700; font-size: 13px; opacity: .75; }
+input, select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.78);
+  font-size: 15px;
+}
+.dark input, .dark select {
+  background: rgba(255,255,255,.08);
+  color: white;
+  border-color: rgba(255,255,255,.12);
+}
+.run {
+  width: 100%;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 16px;
+  padding: 15px;
+  color: white;
+  background: linear-gradient(135deg, #ff7a1a, #ff9f38);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 18px 35px rgba(255,122,26,.25);
+}
+.hint { opacity: .65; font-size: 13px; }
+.report pre {
+  white-space: pre-wrap;
+  overflow-x: auto;
+  background: rgba(0,0,0,.06);
+  padding: 18px;
+  border-radius: 18px;
+}
+.dark .report pre { background: rgba(255,255,255,.06); }
+.methodology { margin-top: 18px; }
+@media (max-width: 900px) {
+  .grid.metrics, .dashboard { grid-template-columns: 1fr; }
+  .wide { grid-column: span 1; }
+  nav { display: none; }
+  .hero { align-items: flex-start; gap: 16px; flex-direction: column; }
+  .hero h1 { font-size: 38px; }
+}
+nav button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: .8;
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+nav button:hover {
+  background: rgba(0,0,0,.08);
+  opacity: 1;
+}
+
+.dark nav button:hover {
+  background: rgba(255,255,255,.1);
+}
